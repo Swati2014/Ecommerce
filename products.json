@@ -1,0 +1,10 @@
+[
+  {"id":1,"title":"Smart Headphones","price":2999,"category":"Electronics","image":"Images/Headphones.jpg"},
+  {"id":2,"title":"Running Shoes","price":1599,"category":"Fashion","image":"Images/running_shoes.webp"},
+  {"id":3,"title":"T-shirt","price":799,"category":"Fashion","image":"Images/t-shirt.jpg"},
+  {"id":4,"title":"Mobile","price":30000,"category":"Electronics","image":"Images/mobile.jpg"},
+  {"id":5,"title":"Laptop","price":50000,"category":"Electronics","image":"Images/laptop.jpg"},
+  {"id":6,"title":"Watch","price":1200,"category":"Fashion","image":"Images/watch.jpg"},
+  {"id":7,"title":"Bag","price":999,"category":"Fashion","image":"Images/bagpack.jpg"},
+  {"id":8,"title":"Speaker","price":2200,"category":"Electronics","image":"Images/speaker.jpg"}
+]
