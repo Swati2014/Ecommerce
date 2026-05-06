@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">  <!-- ✅ Fix for ₹ symbol -->
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Product Catalog</title>
   <link rel="stylesheet" href="style.css">
@@ -17,8 +17,10 @@
 
   <select id="category">
     <option value="all">All</option>
-    <option value="Electronics">Electronics</option>
-    <option value="Fashion">Fashion</option>
+    <option value="electronics">Electronics</option>
+    <option value="jewelery">Jewellery</option>
+    <option value="men's clothing">Men</option>
+    <option value="women's clothing">Women</option>
   </select>
 
   <select id="sort">
@@ -30,10 +32,28 @@
   <a href="cart.html" style="margin-left: 10px;">🛒 Go to Cart</a>
 </div>
 
+<!-- ✅ ADD PRODUCT FORM (NEW) -->
+<h2>Add Product</h2>
+
+<form id="add-form" style="margin-bottom:20px;">
+  <input type="text" id="title" placeholder="Product Title" required>
+  <input type="number" id="price" placeholder="Price" required>
+  <input type="text" id="category-input" placeholder="Category" required>
+  <button type="submit">Add Product</button>
+</form>
+
+<!-- 🔄 LOADING SPINNER -->
+<div id="spinner" style="display:none;">Loading...</div>
+
+<!-- ❌ ERROR MESSAGE -->
+<p id="error-msg" style="color:red; display:none;"></p>
+
 <!-- PRODUCT LIST -->
 <div id="products"></div>
 <div id="pagination"></div>
-<script src="script.js"></script>
+
+<!-- ✅ SCRIPT -->
+<script type="module" src="script.js"></script>
 
 </body>
 </html>
