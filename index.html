@@ -3,57 +3,172 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Product Catalog</title>
+  <title>ShopEase - Online Shopping</title>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-<h1>🛒 Product Catalog</h1>
+<!-- ================= TOP BAR ================= -->
 
-<!-- SEARCH + FILTER + SORT -->
-<div style="margin-bottom: 20px;">
-  <input type="text" id="search" placeholder="Search products...">
+<div class="top-bar">
 
-  <select id="category">
-    <option value="all">All</option>
-    <option value="electronics">Electronics</option>
-    <option value="jewelery">Jewellery</option>
-    <option value="men's clothing">Men</option>
-    <option value="women's clothing">Women</option>
-  </select>
+  <div class="left-top">
+    🚚 Free Delivery on Orders Above ₹499
+  </div>
 
-  <select id="sort">
-    <option value="">Sort</option>
-    <option value="price-asc">Price Low → High</option>
-    <option value="price-desc">Price High → Low</option>
-  </select>
+  <div class="right-top">
+    📞 24/7 Support |
+    ✉ support@shopease.com |
+    📦 Track Order
+  </div>
 
-  <a href="cart.html" style="margin-left: 10px;">🛒 Go to Cart</a>
 </div>
 
-<!-- ✅ ADD PRODUCT FORM (NEW) -->
-<h2>Add Product</h2>
 
-<form id="add-form" style="margin-bottom:20px;">
-  <input type="text" id="title" placeholder="Product Title" required>
-  <input type="number" id="price" placeholder="Price" required>
-  <input type="text" id="category-input" placeholder="Category" required>
-  <button type="submit">Add Product</button>
-</form>
+<!-- ================= NAVBAR ================= -->
 
-<!-- 🔄 LOADING SPINNER -->
-<div id="spinner" style="display:none;">Loading...</div>
+<nav class="navbar">
 
-<!-- ❌ ERROR MESSAGE -->
+  <div class="logo">
+    🛍 <span>ShopEase</span>
+  </div>
+
+  <ul class="nav-links">
+
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Products</a></li>
+    <li><a href="#">Categories</a></li>
+    <li><a href="#">About</a></li>
+    <li><a href="#">Contact</a></li>
+
+  </ul>
+
+
+  <!-- SEARCH -->
+
+  <div class="nav-search">
+
+    <input
+            type="text"
+            id="search"
+            placeholder="Search products..."
+    >
+
+  </div>
+
+
+  <!-- NAVIGATION ICONS -->
+
+  <div class="nav-icons">
+
+    <a href="wishlist.html">
+      ❤️ Wishlist
+    </a>
+
+    <a href="cart.html">
+      🛒 Cart
+    </a>
+
+    👤 Account
+
+  </div>
+
+</nav>
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero">
+
+  <div class="hero-left">
+
+    <h1>Welcome to ShopEase</h1>
+
+    <h2>Shop Smart. Shop Easy.</h2>
+
+    <p>
+      Discover amazing products
+      at the best prices.
+    </p>
+
+    <button>
+      Shop Now
+    </button>
+
+  </div>
+
+
+  <div class="hero-right">
+
+    <img
+            src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=700"
+            alt="Shopping"
+    >
+
+  </div>
+
+</section>
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="features">
+
+  <div>
+    ✔ 100% Original Products
+  </div>
+
+  <div>
+    🔒 Secure Payments
+  </div>
+
+  <div>
+    ↩ Easy Returns
+  </div>
+
+  <div>
+    💰 Best Prices
+  </div>
+
+</section>
+
+
+<!-- ================= LOADING ================= -->
+
+<div id="spinner" style="display:none;">
+  Loading...
+</div>
+
+
+<!-- ================= ERROR ================= -->
+
 <p id="error-msg" style="color:red; display:none;"></p>
 
-<!-- PRODUCT LIST -->
+
+<!-- ================= PRODUCTS ================= -->
+
 <div id="products"></div>
+
+
+<!-- ================= PAGINATION ================= -->
+
 <div id="pagination"></div>
 
-<!-- ✅ SCRIPT -->
+
+<!-- ================= SCRIPT ================= -->
+
 <script type="module" src="script.js"></script>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+  © 2026 ShopEase |
+  Built with HTML, CSS, JavaScript & FakeStoreAPI
+
+</footer>
 
 </body>
 </html>

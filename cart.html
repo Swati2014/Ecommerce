@@ -1,16 +1,136 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Cart</title>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopEase - Cart</title>
+
+    <link rel="stylesheet" href="style.css">
+
 </head>
+
 <body>
 
-<h1>Cart</h1>
-<a href="index.html">Back</a>
+<!-- ================= TOP BAR ================= -->
 
-<div id="cartItems"></div>
-<h2 id="total"></h2>
+<div class="top-bar">
+
+    <div class="left-top">
+        🚚 Free Delivery on Orders Above &#8377;499
+    </div>
+
+    <div class="right-top">
+        📞 24/7 Support |
+        ✉ support@shopease.com |
+        📦 Track Order
+    </div>
+
+</div>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        🛍 <span>ShopEase</span>
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="index.html">Home</a>
+        </li>
+
+        <li>
+            <a href="index.html">Products</a>
+        </li>
+
+        <li>
+            <a href="#">Categories</a>
+        </li>
+
+        <li>
+            <a href="#">About</a>
+        </li>
+
+        <li>
+            <a href="#">Contact</a>
+        </li>
+
+    </ul>
+
+    <div class="nav-search">
+
+        <input
+                type="text"
+                placeholder="Search products..."
+        >
+
+    </div>
+
+    <div class="nav-icons">
+
+        ❤️ Wishlist
+
+        <span>
+            🛒 Cart
+        </span>
+
+        👤 Account
+
+    </div>
+
+</nav>
+
+
+<!-- ================= CART SECTION ================= -->
+
+<section class="cart-section">
+
+    <!-- CART HEADER -->
+
+    <div class="cart-header">
+
+        <h1>Your Shopping Cart</h1>
+
+        <a href="index.html" class="continue-shopping">
+            ← Continue Shopping
+        </a>
+
+    </div>
+
+
+    <!-- CART ITEMS -->
+
+    <div id="cartItems"></div>
+
+
+    <!-- TOTAL -->
+
+    <div class="cart-total">
+
+        <h2 id="total"></h2>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026 ShopEase | Built with HTML, CSS, JavaScript & FakeStoreAPI
+
+</footer>
+
 
 <script src="cart.js"></script>
+
 </body>
+
 </html>

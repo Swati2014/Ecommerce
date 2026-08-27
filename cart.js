@@ -1,44 +1,121 @@
-console.log("Cart JS loaded");  // debug
+console.log("Cart JS loaded");
+
 
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 
+
+// ================= DISPLAY CART =================
+
 function displayCart() {
-  let container = document.getElementById("cartItems");
-  let total = 0;
 
-  // DEBUG
-  console.log("Cart Data:", cart);
+    let container = document.getElementById("cartItems");
 
-  container.innerHTML = "";
+    let total = 0;
 
- if (cart.length === 0) {
-   container.innerHTML = "<h3>Your cart is empty</h3>";
-   document.getElementById("total").innerText =
-     "Total: " + "\u20B9" + total;  // ✅ FIX
-   return;
- }
+    console.log("Cart Data:", cart);
 
-  cart.forEach(item => {
-    total += item.price * item.qty;
 
-    container.innerHTML += `
-      <div>
-        <h3>${item.title}</h3>
-        <p>Price: ${"\u20B9"}${item.price}</p>
-        <p>Qty: ${item.qty}</p>
-        <button onclick="removeItem(${item.id})">Remove</button>
-      </div>
-    `;
-  });
+    container.innerHTML = "";
 
-  document.getElementById("total").innerText =
-    "Total: " + "\u20B9" + total;
+
+    // ================= EMPTY CART =================
+
+    if (cart.length === 0) {
+
+        container.innerHTML = `
+            <div class="empty-cart">
+
+                <h3>Your cart is empty 🛒</h3>
+
+                <p>Add some products to your cart.</p>
+
+            </div>
+        `;
+
+        document.getElementById("total").innerHTML =
+            "Total: &#8377;0.00";
+
+        return;
+    }
+
+
+    // ================= CART PRODUCTS =================
+
+    cart.forEach(item => {
+
+        total += item.price * item.qty;
+
+
+        container.innerHTML += `
+
+            <div class="cart-item">
+
+                <img
+                    src="${item.image}"
+                    alt="${item.title}"
+                    class="cart-item-image"
+                >
+
+
+                <div class="cart-item-details">
+
+                    <h3>
+                        ${item.title}
+                    </h3>
+
+
+                    <p>
+                        Price: &#8377;${item.price}
+                    </p>
+
+
+                    <p>
+                        Qty: ${item.qty}
+                    </p>
+
+
+                    <button
+                        class="remove-btn"
+                        onclick="removeItem(${item.id})"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+
+    // ================= TOTAL =================
+
+    document.getElementById("total").innerHTML =
+        "Total: &#8377;" + total.toFixed(2);
+
 }
+
+
+// ================= REMOVE PRODUCT =================
 
 function removeItem(id) {
-  cart = cart.filter(item => item.id !== id);
-  localStorage.setItem("cart", JSON.stringify(cart));
-  displayCart();
+
+    cart = cart.filter(item => item.id !== id);
+
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+
+    displayCart();
+
 }
+
+
+// ================= LOAD CART =================
 
 displayCart();

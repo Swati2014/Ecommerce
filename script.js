@@ -1,207 +1,388 @@
-import { fetchProducts, deleteProduct, addProduct } from './api.js';
+import { fetchProducts } from './api.js';
 
 let currentPage = 1;
 let itemsPerPage = 4;
 let products = [];
 
-// 🔄 SPINNER FUNCTIONS
+
+// ================= SPINNER =================
+
 function showSpinner(show) {
-  document.getElementById("spinner").style.display = show ? "block" : "none";
+
+    document.getElementById("spinner").style.display =
+        show ? "block" : "none";
 }
 
-// ❌ ERROR FUNCTIONS
+
+// ================= ERROR =================
+
 function showError(msg) {
-  const el = document.getElementById("error-msg");
-  el.textContent = msg;
-  el.style.display = "block";
+
+    const el = document.getElementById("error-msg");
+
+    el.textContent = msg;
+
+    el.style.display = "block";
 }
+
 
 function hideError() {
-  document.getElementById("error-msg").style.display = "none";
+
+    document.getElementById("error-msg").style.display = "none";
 }
 
-// LOAD PRODUCTS
+
+// ================= LOAD PRODUCTS =================
+
 async function loadProducts() {
-  showSpinner(true);
-  hideError();
 
-  try {
-    products = await fetchProducts();
-    displayProducts(products);
-  } catch (err) {
-    console.error("Error loading products:", err);
-    showError("Unable to load products. Please try again.");
-  } finally {
-    showSpinner(false);
-  }
+    showSpinner(true);
+
+    hideError();
+
+    try {
+
+        products = await fetchProducts();
+
+        displayProducts(products);
+
+    } catch (err) {
+
+        console.error("Error loading products:", err);
+
+        showError(
+            "Unable to load products. Please try again."
+        );
+
+    } finally {
+
+        showSpinner(false);
+
+    }
 }
 
-document.addEventListener("DOMContentLoaded", loadProducts);
 
-// DISPLAY PRODUCTS
+document.addEventListener(
+    "DOMContentLoaded",
+    loadProducts
+);
+
+
+// ================= DISPLAY PRODUCTS =================
+
 function displayProducts(data) {
-  let container = document.getElementById("products");
-  container.innerHTML = "";
 
-  let start = (currentPage - 1) * itemsPerPage;
-  let end = start + itemsPerPage;
-  let paginatedItems = data.slice(start, end);
+    let container =
+        document.getElementById("products");
 
-  paginatedItems.forEach(p => {
-    let card = document.createElement("div");
-    card.className = "card";
+    container.innerHTML = "";
 
-    let img = document.createElement("img");
-    img.src = p.image || "https://via.placeholder.com/200?text=Product";
 
-    let title = document.createElement("h3");
-    title.textContent = p.title;
+    let start =
+        (currentPage - 1) * itemsPerPage;
 
-    let price = document.createElement("p");
-    price.textContent = "₹" + p.price;
+    let end =
+        start + itemsPerPage;
 
-    // ADD TO CART
-    let btn = document.createElement("button");
-    btn.textContent = "Add to Cart";
-    btn.addEventListener("click", () => {
-      addToCart(p);
+
+    let paginatedItems =
+        data.slice(start, end);
+
+
+    paginatedItems.forEach(product => {
+
+        let card =
+            document.createElement("div");
+
+        card.className = "card";
+
+
+        // ================= IMAGE =================
+
+        let img =
+            document.createElement("img");
+
+        img.src =
+            product.image ||
+            "https://via.placeholder.com/200?text=Product";
+
+
+        img.alt =
+            product.title;
+
+
+        // ================= TITLE =================
+
+        let title =
+            document.createElement("h3");
+
+        title.textContent =
+            product.title;
+
+
+        // ================= PRICE =================
+
+        let price =
+            document.createElement("p");
+
+        price.textContent =
+            "₹" + product.price;
+
+
+        // ================= ADD TO CART =================
+
+        let cartBtn =
+            document.createElement("button");
+
+        cartBtn.textContent =
+            "Add to Cart";
+
+
+        cartBtn.addEventListener(
+            "click",
+            () => {
+
+                addToCart(product);
+
+            }
+        );
+
+
+        // ================= WISHLIST BUTTON =================
+
+        let wishlistBtn =
+            document.createElement("button");
+
+        wishlistBtn.textContent =
+            "❤️ Wishlist";
+
+
+        wishlistBtn.className =
+            "wishlist-btn";
+
+
+        wishlistBtn.addEventListener(
+            "click",
+            () => {
+
+                addToWishlist(product);
+
+            }
+        );
+
+
+        // ================= ADD ELEMENTS =================
+
+        card.appendChild(img);
+
+        card.appendChild(title);
+
+        card.appendChild(price);
+
+        card.appendChild(cartBtn);
+
+        card.appendChild(wishlistBtn);
+
+
+        container.appendChild(card);
+
     });
 
-    // DELETE
-    let deleteBtn = document.createElement("button");
-    deleteBtn.textContent = "Delete";
-    deleteBtn.style.marginLeft = "10px";
-    deleteBtn.style.background = "red";
-    deleteBtn.style.color = "white";
 
-    deleteBtn.addEventListener("click", async () => {
-      if (!confirm("Delete this product?")) return;
+    setupPagination(data);
 
-      try {
-        await deleteProduct(p.id);
-      } catch (err) {
-        console.warn("API delete failed, removing from UI anyway");
-      }
-
-      products = products.filter(item => item.id !== p.id);
-      displayProducts(products);
-    });
-
-    card.appendChild(img);
-    card.appendChild(title);
-    card.appendChild(price);
-    card.appendChild(btn);
-    card.appendChild(deleteBtn);
-
-    container.appendChild(card);
-  });
-
-  setupPagination(data);
 }
 
-// PAGINATION
+
+// ================= PAGINATION =================
+
 function setupPagination(data) {
-  let pagination = document.getElementById("pagination");
-  pagination.innerHTML = "";
 
-  let pageCount = Math.ceil(data.length / itemsPerPage);
+    let pagination =
+        document.getElementById("pagination");
 
-  for (let i = 1; i <= pageCount; i++) {
-    let btn = document.createElement("button");
-    btn.innerText = i;
+    pagination.innerHTML = "";
 
-    if (i === currentPage) {
-      btn.style.background = "blue";
-      btn.style.color = "white";
+
+    let pageCount =
+        Math.ceil(
+            data.length / itemsPerPage
+        );
+
+
+    for (
+        let i = 1;
+        i <= pageCount;
+        i++
+    ) {
+
+        let btn =
+            document.createElement("button");
+
+
+        btn.innerText = i;
+
+
+        if (i === currentPage) {
+
+            btn.style.background = "blue";
+
+            btn.style.color = "white";
+
+        }
+
+
+        btn.addEventListener(
+            "click",
+            () => {
+
+                currentPage = i;
+
+                displayProducts(data);
+
+            }
+        );
+
+
+        pagination.appendChild(btn);
+
     }
 
-    btn.addEventListener("click", () => {
-      currentPage = i;
-      displayProducts(data);
-    });
-
-    pagination.appendChild(btn);
-  }
 }
 
-// FILTER + SEARCH + SORT
+
+// ================= SEARCH =================
+
 function applyFilters() {
-  let search = document.getElementById("search").value.toLowerCase();
-  let category = document.getElementById("category").value;
-  let sort = document.getElementById("sort").value;
 
-  let result = [...products];
+    let search =
+        document
+            .getElementById("search")
+            .value
+            .toLowerCase();
 
-  if (search) {
-    result = result.filter(p =>
-      p.title.toLowerCase().includes(search)
-    );
-  }
 
-  if (category !== "all") {
-    result = result.filter(p => p.category === category);
-  }
+    let result =
+        [...products];
 
-  if (sort === "price-asc") {
-    result.sort((a, b) => a.price - b.price);
-  } else if (sort === "price-desc") {
-    result.sort((a, b) => b.price - a.price);
-  }
 
-  currentPage = 1;
-  displayProducts(result);
-}
+    if (search) {
 
-// EVENTS
-document.getElementById("search").addEventListener("input", applyFilters);
-document.getElementById("category").addEventListener("change", applyFilters);
-document.getElementById("sort").addEventListener("change", applyFilters);
+        result =
+            result.filter(product =>
+                product.title
+                    .toLowerCase()
+                    .includes(search)
+            );
 
-// ADD TO CART
-function addToCart(product) {
-  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    }
 
-  let existing = cart.find(item => item.id === product.id);
-
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    cart.push({ ...product, qty: 1 });
-  }
-
-  localStorage.setItem("cart", JSON.stringify(cart));
-  alert("Added to cart ✅");
-}
-
-// ADD PRODUCT (POST)
-document.getElementById("add-form").addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const newProduct = {
-    title: document.getElementById("title").value,
-    price: parseFloat(document.getElementById("price").value),
-    category: document.getElementById("category-input").value,
-    image: "https://via.placeholder.com/200?text=Product"
-  };
-
-  try {
-    await addProduct(newProduct);
-
-    const productToAdd = {
-      id: Date.now(),
-      ...newProduct
-    };
-
-    products.unshift(productToAdd);
 
     currentPage = 1;
-    displayProducts(products);
 
-    e.target.reset();
+    displayProducts(result);
 
-    alert("Product added successfully ✅");
+}
 
-  } catch (err) {
-    alert("Failed to add product");
-  }
-});
+
+document
+    .getElementById("search")
+    .addEventListener(
+        "input",
+        applyFilters
+    );
+
+
+// ================= ADD TO CART =================
+
+function addToCart(product) {
+
+    let cart =
+        JSON.parse(
+            localStorage.getItem("cart")
+        ) || [];
+
+
+    let existing =
+        cart.find(
+            item =>
+                item.id === product.id
+        );
+
+
+    if (existing) {
+
+        existing.qty += 1;
+
+    } else {
+
+        cart.push({
+
+            ...product,
+
+            qty: 1
+
+        });
+
+    }
+
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+
+    alert("Added to cart ✅");
+
+}
+
+
+// ================= ADD TO WISHLIST =================
+
+function addToWishlist(product) {
+
+    let wishlist =
+        JSON.parse(
+            localStorage.getItem("wishlist")
+        ) || [];
+
+
+    // Check if product already exists
+
+    let existing =
+        wishlist.find(
+            item =>
+                item.id === product.id
+        );
+
+
+    if (existing) {
+
+        alert(
+            "Product is already in your wishlist ❤️"
+        );
+
+        return;
+
+    }
+
+
+    // Add product
+
+    wishlist.push(product);
+
+
+    // Save to localStorage
+
+    localStorage.setItem(
+        "wishlist",
+        JSON.stringify(wishlist)
+    );
+
+
+    alert(
+        "Product added to wishlist ❤️"
+    );
+
+}
